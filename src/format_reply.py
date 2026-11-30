@@ -25,12 +25,14 @@ def guess_style(text: str) -> str:
         return "Campuran"
     return best
 
+SHOW_BADGE = False    # language badge: useful in demos, robotic for customers
+SHOW_SOURCES = False  # set True to show which FAQ entries were looked up
 
 def format_reply(question: str, result: dict) -> str:
-    style = guess_style(question)
-    lines = [f"`Perkiraan bahasa: {style}`", "", result["answer"]]
-    if result["sources"]:
-        lines += ["", "**Sumber:** " + ", ".join(s.replace(".md", "") for s in result["sources"])]
-    if result["handoff"]:
-        lines += ["", "_Pertanyaan ini diteruskan ke agen manusia._"]
+    lines = []
+    if SHOW_BADGE:
+        lines += [f"`Perkiraan bahasa: {guess_style(question)}`", ""]
+    lines.append(result["answer"])
+    if SHOW_SOURCES and result["sources"]:
+        lines += ["", "_Sumber: " + ", ".join(s.replace(".md", "") for s in result["sources"]) + "_"]
     return "\n".join(lines)
